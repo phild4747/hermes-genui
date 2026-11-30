@@ -45,12 +45,21 @@ The response contains the current board specification,
 board version, saved state, state revision, renderer,
 styles and bridge protocol version.
 
+The board specification, board version, saved state and
+state revision must come from one consistent snapshot.
+The board version must identify the specification returned,
+and the state revision must identify the saved state returned.
+
 - HTTP 200: self-contained UTF-8 HTML.
 - HTTP 404: unknown or malformed board ID.
 - Authentication follows existing dashboard policy.
 - Reuse existing board and profile resolution rules.
 - No injected credentials or authentication tokens.
-- No shared HTTP caching.
+- HTTP responses use `Cache-Control: no-store`.
+- Application-managed page caches are isolated by authenticated
+  connection, profile, conversation and board. Invalidate affected
+  entries on authentication or identity changes, and discard
+  in-flight responses belonging to invalidated bindings.
 
 The host must distinguish a supported GenUI page from
 a login page, proxy error or unrelated HTML response.
@@ -409,6 +418,8 @@ boards in one conversation on real mobile hardware.
 - Duplicate action requests and frame navigation isolation.
 - Concurrent edits within and across interactive components.
 - Stale board versions and same-item conflicts.
+- Consistent page snapshots during concurrent board updates.
+- Cache isolation across authenticated identities and profiles.
 - Compatibility with existing persisted state and clients.
 - Reopen, theme changes and full-screen state recovery.
 - Mobile cache eviction and multiple-board performance.

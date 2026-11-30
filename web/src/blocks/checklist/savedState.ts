@@ -27,14 +27,20 @@ type Board = {
 };
 const boards = new Map<string, Board>();
 
+// State belongs to the board, not to any one conversation's visual roster.
+const retained = new Map<string, { count: number }>();
+
 // Boards that have taken an update in place: their answers now file by identity. A reopen of a
 // version-≥2 board re-marks it from the door's own word (host/BlockTag.tsx). A board that was never
 // updated never sees any of this: its checklist and form save positionally, exactly as accepted.
 const living = new Set<string>();
 
-// Which version of each board the ARCHIVE WALK (migrateArchived below) has already computed its mapping
-// against: one honest pass per address-and-version, not one per mount.
-const migratedWalk = new Map<string, number>();
+// Share the archive walk between views of the same board and version.
+// A second view must await the walk, not mistake its start for completion.
+const migratedWalk = new Map<string, {
+  version: number;
+  done: Promise<void>;
+}>();
 
 // The page's live answers, keyed `<blockId>\u0000<identity chain>`: a move remounts within the same tick,
 // too fast for any network — an in-page mount looks HERE first and in the door's state second.
@@ -49,6 +55,7 @@ const DOOR_DELAY = 150;
 export function forgetBoards(): void {
   boards.clear();
   migratedWalk.clear();
+  retained.clear();
 }
 
 /** The server's answer as a state object: {state: {"0": [1]}} → {"0": [1]};  {} (nothing saved yet) → {};  junk → {} */
@@ -277,7 +284,34 @@ export function recordValue(
   }
 }
 
-/** The page has let this board go (its roster is vacant). Releasing a view DESTROYS NOTHING the reader
+/**
+ * Keep a board's shared state alive while any view owns it.
+ * The returned release is idempotent. Only the last owner
+ * releases the cache and archive walk.
+ */
+export function retainBoard(blockId: string): () => void {
+  let entry = retained.get(blockId);
+  if (entry === undefined) {
+    entry = { count: 0 };
+    retained.set(blockId, entry);
+  }
+  const owned = entry;
+  owned.count += 1;
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    if (retained.get(blockId) !== owned) return;
+    owned.count -= 1;
+    if (owned.count === 0) {
+      retained.delete(blockId);
+      forgetBlock(blockId);
+    }
+  };
+}
+
+/** The page has let this board go (its last view has closed). Releasing a view DESTROYS NOTHING the reader
  *  answered — every answer reached the board at the edit itself, and the page's mirror of them is the
  *  board's own store, not an element's. Push every queued door write out first, so the door holds them
  *  even if this page never speaks to it again; the cache is marked for refresh, so a later mount
@@ -466,8 +500,22 @@ export async function migrateArchived(
 ): Promise<void> {
   living.add(blockId);
   if (rest === undefined || version < 2) return;
-  if ((migratedWalk.get(blockId) ?? 0) >= version) return;
-  migratedWalk.set(blockId, version);
+  const known = migratedWalk.get(blockId);
+  if (known !== undefined && known.version >= version) {
+    await known.done;
+    return;
+  }
+
+  const done = walkArchived(rest, blockId, loadVersion, next, version);
+  migratedWalk.set(blockId, { version, done });
+  await done;
+}
+
+async function walkArchived(
+  rest: Rest, blockId: string,
+  loadVersion: (version: number) => Promise<unknown[] | null>,
+  next: unknown[], version: number,
+): Promise<void> {
   const loading = loadBoardState(rest, blockId);
   const board = boards.get(blockId);
   if (board === undefined) return;
@@ -593,7 +641,12 @@ export async function migrateArchived(
   if (!dirty || !isCurrent()) return;
   const snapshot = { ...state };
   board.saving = board.saving
-    .then(() => writeBoardState(rest, blockId, board, snapshot))
+    .then(() => {
+      // The walk may have queued behind an earlier save.
+      // Recheck ownership when its write actually dispatches.
+      if (!isCurrent()) return;
+      return writeBoardState(rest, blockId, board, snapshot);
+    })
     .then(() => {}, () => {});
 }
 

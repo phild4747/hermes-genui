@@ -698,6 +698,7 @@ function carrySource(block) {
 
 // src/blocks/checklist/savedState.ts
 var boards = /* @__PURE__ */ new Map();
+var retained = /* @__PURE__ */ new Map();
 var living = /* @__PURE__ */ new Set();
 var migratedWalk = /* @__PURE__ */ new Map();
 var stored = /* @__PURE__ */ new Map();
@@ -845,6 +846,26 @@ function recordValue(rest, blockId, cacheKey, doorKey, value, door) {
     }, DOOR_DELAY));
   }
 }
+function retainBoard(blockId) {
+  let entry2 = retained.get(blockId);
+  if (entry2 === void 0) {
+    entry2 = { count: 0 };
+    retained.set(blockId, entry2);
+  }
+  const owned = entry2;
+  owned.count += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    if (retained.get(blockId) !== owned) return;
+    owned.count -= 1;
+    if (owned.count === 0) {
+      retained.delete(blockId);
+      forgetBlock(blockId);
+    }
+  };
+}
 function forgetBlock(blockId) {
   const prefix = `${blockId}\0`;
   for (const [key, item] of [...queued]) {
@@ -964,8 +985,16 @@ function splitKKey(key) {
 async function migrateArchived(rest, blockId, loadVersion, next, version2) {
   living.add(blockId);
   if (rest === void 0 || version2 < 2) return;
-  if ((migratedWalk.get(blockId) ?? 0) >= version2) return;
-  migratedWalk.set(blockId, version2);
+  const known = migratedWalk.get(blockId);
+  if (known !== void 0 && known.version >= version2) {
+    await known.done;
+    return;
+  }
+  const done = walkArchived(rest, blockId, loadVersion, next, version2);
+  migratedWalk.set(blockId, { version: version2, done });
+  await done;
+}
+async function walkArchived(rest, blockId, loadVersion, next, version2) {
   const loading = loadBoardState(rest, blockId);
   const board = boards.get(blockId);
   if (board === void 0) return;
@@ -1086,7 +1115,10 @@ async function migrateArchived(rest, blockId, loadVersion, next, version2) {
   }
   if (!dirty || !isCurrent()) return;
   const snapshot = { ...state };
-  board.saving = board.saving.then(() => writeBoardState(rest, blockId, board, snapshot)).then(() => {
+  board.saving = board.saving.then(() => {
+    if (!isCurrent()) return;
+    return writeBoardState(rest, blockId, board, snapshot);
+  }).then(() => {
   }, () => {
   });
 }
@@ -8275,15 +8307,32 @@ function LinkedBoard({ link }) {
       return;
     }
     let live = true;
-    rest(`/blocks/${link.id}`).then((data) => {
+    const releaseState = retainBoard(link.id);
+    rest(`/blocks/${link.id}`).then(async (data) => {
+      if (!live) return;
       const noted = readBlocksNoted(data);
-      if ((noted.version ?? 0) >= 2) markLiving(link.id);
+      const version2 = noted.version ?? 1;
+      if (version2 >= 2 && noted.blocks.length) {
+        markLiving(link.id);
+        await migrateArchived(
+          rest,
+          link.id,
+          async (v) => {
+            const answer = await rest(`/blocks/${link.id}?version=${v}`);
+            const read = readBlocksNoted(answer).blocks;
+            return read.length > 0 ? read : null;
+          },
+          noted.blocks,
+          version2
+        );
+      }
       if (live) setBoard(noted.blocks.length ? noted.blocks : null);
     }).catch(() => {
       if (live) setBoard(null);
     });
     return () => {
       live = false;
+      releaseState();
     };
   }, [link.id, rest]);
   if (board === "loading") {
@@ -9062,6 +9111,7 @@ function BlockTag({ id, streaming, load }) {
   useLayoutEffect6(() => {
     if (streaming || !validId) return;
     const token = self.current.token;
+    const releaseState = retainBoard(id);
     const claim2 = claim(address, token);
     setRole(claim2 ? "home" : "pointer");
     if (!claim2) poke(address);
@@ -9078,7 +9128,8 @@ function BlockTag({ id, streaming, load }) {
     return () => {
       unsub();
       offPoke();
-      if (release(address, token)) forgetBlock(id);
+      release(address, token);
+      releaseState();
     };
   }, [address, id, streaming, validId]);
   useEffect11(() => {

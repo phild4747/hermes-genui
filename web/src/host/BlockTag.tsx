@@ -33,7 +33,7 @@ import { useContext, useEffect, useLayoutEffect, useReducer, useRef, useState } 
 import { Blocks } from "../core/Blocks";
 import * as boards from "../core/boardRoster";
 import { carryBlocks } from "../core/living-identity";
-import { forgetBlock, markLiving, migrateArchived, promoteOnUpdate } from "../blocks/checklist/savedState";
+import { retainBoard, markLiving, migrateArchived, promoteOnUpdate } from "../blocks/checklist/savedState";
 import { LivePointer, LiveRow } from "../core/LivingBoards";
 import { readBlocksNoted, type BoardLink, type FollowUp } from "../core/readBlocks";
 import type { Align } from "../core/fields";
@@ -127,6 +127,7 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
   useLayoutEffect(() => {
     if (streaming || !validId) return;
     const token = self.current!.token;
+    const releaseState = retainBoard(id);
     const claim = boards.claim(address, token);
     setRole(claim ? "home" : "pointer");
     if (!claim) boards.poke(address);  // an update turn quotes this address: the live view should show it
@@ -145,10 +146,10 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
     return () => {
       unsub();
       offPoke();
-      // When this was the page's LAST tag of the address, forgetBlock only PUSHES the queued door writes
-      // out — the board's answers live on the board (door + page mirror), not on the elements, so a reopen
-      // at the address finds everything, mounted updates or headless ones.
-      if (boards.release(address, token)) forgetBlock(id);
+      // The visual roster belongs to this conversation, but saved
+      // state remains shared until the last board view closes.
+      boards.release(address, token);
+      releaseState();
     };
   }, [address, id, streaming, validId]);
 

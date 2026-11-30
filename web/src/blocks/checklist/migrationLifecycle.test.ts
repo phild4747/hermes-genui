@@ -14,6 +14,89 @@ afterEach(() => {
 });
 
 describe("archive migration lifecycle", () => {
+  it("does not dispatch a queued archive migration after the last view closes", async () => {
+    const id = "a3000004";
+
+    const previous = [{
+      type: "checklist",
+      items: ["Alpha", "Bravo"],
+      path: "0",
+    }];
+
+    const current = [
+      { type: "heading", text: "New heading" },
+      { ...previous[0], path: "1" },
+    ];
+
+    let server: Record<string, unknown> = { "0": [0] };
+    const writes: Record<string, unknown>[] = [];
+
+    let finishSave!: () => void;
+    const pendingSave = new Promise<void>(resolve => {
+      finishSave = resolve;
+    });
+
+    let saveStarted!: () => void;
+    const started = new Promise<void>(resolve => {
+      saveStarted = resolve;
+    });
+
+    const rest = vi.fn(async (
+      _path: string,
+      init?: { method?: string; body?: unknown },
+    ) => {
+      if (init?.method === "PUT") {
+        server = {
+          ...(init.body as {
+            state: Record<string, unknown>
+          }).state,
+        };
+
+        writes.push({ ...server });
+
+        // The first save commits, but its acknowledgement is delayed.
+        if (writes.length === 1) {
+          saveStarted();
+          await pendingSave;
+        }
+      }
+
+      return { state: { ...server } };
+    });
+
+    await loadBoardState(rest, id);
+
+    const saving = saveBoardValue(rest, id, "other", 7);
+    await started;
+
+    // The migration finishes its archive walk but must queue
+    // its write behind the outstanding save.
+    await migrateArchived(
+      rest, id, async () => previous, current, 2
+    );
+
+    expect(writes).toHaveLength(1);
+
+    // Close the last view before the migration PUT dispatches.
+    forgetBlock(id);
+
+    // Another client now saves a newer answer.
+    server = { "0": [1], other: 7 };
+
+    // The earlier save receives its acknowledgement.
+    finishSave();
+    await saving;
+
+    // Reopening waits for the registered write queue to settle.
+    const reopened = await loadBoardState(rest, id);
+
+    expect(writes).toHaveLength(1);
+    expect(server).toEqual({ "0": [1], other: 7 });
+    expect(reopened).toEqual({ "0": [1], other: 7 });
+
+    forgetBlock(id);
+  });
+
   it("does not save an abandoned migration after reopening", async () => {
     const key = "a3000001";
 

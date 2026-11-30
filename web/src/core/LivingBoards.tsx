@@ -14,7 +14,7 @@
 // prefers-reduced-motion); the controls sit OUTSIDE .hb-blocks, so an unsaid board's DOM is untouched by them.
 import { useContext, useEffect, useState } from "react";
 import { BlockActions } from "../host/actions";
-import { markLiving } from "../blocks/checklist/savedState";
+import { markLiving, migrateArchived, retainBoard } from "../blocks/checklist/savedState";
 import type { Block } from "../registry";
 import * as boards from "./boardRoster";
 import { Blocks } from "./Blocks";
@@ -89,12 +89,26 @@ function LinkedBoard({ link }: { link: BoardLink }) {
       return;
     }
     let live = true;
+    const releaseState = retainBoard(link.id);
     rest(`/blocks/${link.id}`)
-      .then((data) => {
+      .then(async (data) => {
+        if (!live) return;
         const noted = readBlocksNoted(data);
-        // a linked board that has taken updates files its answers by identity; say so before its blocks
-        // mount, and they read and save the door the same way the live view does.
-        if ((noted.version ?? 0) >= 2) markLiving(link.id);
+        // Like a fresh live view, a linked board may have received updates while no view was mounted.
+        // Migrate its archived positional answers to identities before mounting its blocks.
+        const version = noted.version ?? 1;
+        if (version >= 2 && noted.blocks.length) {
+          markLiving(link.id);
+          await migrateArchived(
+            rest, link.id,
+            async (v) => {
+              const answer = await rest(`/blocks/${link.id}?version=${v}`);
+              const read = readBlocksNoted(answer).blocks;
+              return read.length > 0 ? read : null;
+            },
+            noted.blocks, version,
+          );
+        }
         if (live) setBoard(noted.blocks.length ? noted.blocks : null);
       })
       .catch(() => {
@@ -102,6 +116,7 @@ function LinkedBoard({ link }: { link: BoardLink }) {
       });
     return () => {
       live = false;
+      releaseState();
     };
   }, [link.id, rest]);
   if (board === "loading") {

@@ -203,6 +203,230 @@ describe("addressed update-in-place", () => {
 });
 
 describe("links between boards", () => {
+  it("does not let an abandoned linked migration overwrite newer saved state", async () => {
+    const parent = "1a2b3c05";
+    const linked = "1a2b3c06";
+    const d = door();
+    const checklist = {
+      type: "checklist", items: ["A", "B"], ticked: [],
+    };
+
+    d.boards.set(`${linked}.versions`, [{
+      version: 1,
+      saved_at: null,
+      board: [{ type: "heading", text: "one" }, checklist],
+    }]);
+
+    d.boards.set(linked, {
+      blocks: [
+        { type: "heading", text: "zero" },
+        { type: "heading", text: "one" },
+        checklist,
+      ],
+      version: 2,
+    });
+
+    d.boards.set(parent, {
+      blocks: [{ type: "heading", text: "Parent board" }],
+      links: [{ id: linked, note: "Open checklist" }],
+    });
+
+    // The original saved answer is item B.
+    d.state.set(linked, { "1": [1] });
+    d.hold = 1;
+
+    const { container } = mountTag(parent, d);
+
+    await waitFor(() =>
+      expect(container.querySelector(".hb-link-chip")).toBeTruthy()
+    );
+
+    const chip = container.querySelector(".hb-link-chip")!;
+    fireEvent.click(chip);
+
+    // Migration has read the old state but is waiting for v1.
+    await waitFor(() => expect(d.release).toBeDefined());
+
+    const release = d.release!;
+    d.hold = undefined;
+
+    // Abandon the only view of the linked board.
+    fireEvent.click(chip);
+    expect(container.querySelector(".hb-linked")).toBeNull();
+
+    // Another device saves a newer value while the view is closed.
+    d.state.set(linked, { "1": [0] });
+
+    // The abandoned migration's archive response finally arrives.
+    await act(async () => {
+      release();
+    });
+
+    // No obsolete write may replace the newer saved answer.
+    expect(d.state.get(linked)).toEqual({ "1": [0] });
+    expect(d.puts.filter(([id]) => id === linked)).toHaveLength(0);
+
+    // Reopening must migrate the newer answer instead.
+    fireEvent.click(chip);
+
+    await waitFor(() =>
+      expect(screen.getByRole("checkbox", { name: /^A$/ })
+        .getAttribute("aria-checked")).toBe("true")
+    );
+
+    expect(screen.getByRole("checkbox", { name: /^B$/ })
+      .getAttribute("aria-checked")).toBe("false");
+
+    expect(d.state.get(parent)).toBeUndefined();
+  });
+
+  it.each(["neither", "linked", "ordinary"] as const)(
+    "restores active views when a linked board migration overlaps an ordinary mount (close %s)",
+    async (close) => {
+    const parent = "1a2b3c03";
+    const linked = "1a2b3c04";
+    const d = door();
+    const checklist = {
+      type: "checklist", items: ["A", "B"], ticked: [],
+    };
+
+    d.boards.set(`${linked}.versions`, [{
+      version: 1,
+      saved_at: null,
+      board: [{ type: "heading", text: "one" }, checklist],
+    }]);
+    d.state.set(linked, { "1": [1] });
+
+    d.boards.set(linked, {
+      blocks: [
+        { type: "heading", text: "zero" },
+        { type: "heading", text: "one" },
+        checklist,
+      ],
+      version: 2,
+    });
+
+    d.boards.set(parent, {
+      blocks: [{ type: "heading", text: "Parent board" }],
+      links: [{ id: linked, note: "Open checklist" }],
+    });
+
+    // Hold the linked view's archive request in flight.
+    d.hold = 1;
+    const { container } = mountTag(parent, d);
+
+    await waitFor(() =>
+      expect(container.querySelector(".hb-link-chip")).toBeTruthy()
+    );
+    fireEvent.click(container.querySelector(".hb-link-chip")!);
+
+    await waitFor(() => expect(d.release).toBeDefined());
+
+    const release = d.release!;
+    d.hold = undefined;
+
+    // Open the same board normally while migration is pending.
+    let ordinary!: ReturnType<typeof mountTag>;
+    await act(async () => {
+      ordinary = mountTag(linked, d, "overlap-chat");
+    });
+
+    // Neither view should draw before the shared migration finishes.
+    const premature = screen.queryAllByRole(
+      "checkbox", { name: /^B$/ }
+    ).length;
+
+    // Either view can close while the other still needs migration.
+    if (close === "linked") {
+      fireEvent.click(container.querySelector(".hb-link-chip")!);
+    }
+    if (close === "ordinary") ordinary.unmount();
+
+    // Allow the shared migration to finish.
+    await act(async () => {
+      release();
+    });
+
+    expect(premature).toBe(0);
+
+    // Every remaining view must restore the previously saved answer.
+    await waitFor(() => {
+      const items = screen.getAllByRole("checkbox", { name: /^B$/ });
+      expect(items).toHaveLength(close === "neither" ? 2 : 1);
+      for (const item of items) {
+        expect(item.getAttribute("aria-checked")).toBe("true");
+      }
+    });
+
+    expect(d.calls.filter(
+      (path) => path === `/blocks/${linked}?version=1`
+    )).toHaveLength(1);
+
+    expect(d.state.get(parent)).toBeUndefined();
+  });
+
+  it("migrates saved answers when opening a headlessly updated linked board", async () => {
+    const parent = "1a2b3c01";
+    const linked = "1a2b3c02";
+    const d = door();
+    const checklist = {
+      type: "checklist", items: ["A", "B"], ticked: [],
+    };
+
+    // Version 1 stored the checklist at position 1.
+    d.boards.set(`${linked}.versions`, [{
+      version: 1,
+      saved_at: null,
+      board: [{ type: "heading", text: "one" }, checklist],
+    }]);
+    d.state.set(linked, { "1": [1] });
+
+    // A headless update moves the checklist to position 2.
+    d.boards.set(linked, {
+      blocks: [
+        { type: "heading", text: "zero" },
+        { type: "heading", text: "one" },
+        checklist,
+      ],
+      version: 2,
+      updated_at: "2026-11-20T09:00:00+00:00",
+    });
+
+    d.boards.set(parent, {
+      blocks: [{ type: "heading", text: "Parent board" }],
+      links: [{ id: linked, note: "Open checklist" }],
+    });
+
+    const { container } = mountTag(parent, d);
+
+    await waitFor(() =>
+      expect(container.querySelector(".hb-link-chip")).toBeTruthy()
+    );
+    fireEvent.click(container.querySelector(".hb-link-chip")!);
+
+    await waitFor(() =>
+      expect(container.querySelector(".hb-checklist")).toBeTruthy()
+    );
+
+    // Opening through a link must restore the same saved answer
+    // as opening the updated board through an ordinary tag.
+    await waitFor(() =>
+      expect(screen.getByRole("checkbox", { name: /B/ })
+        .getAttribute("aria-checked")).toBe("true")
+    );
+
+    expect(screen.getByRole("checkbox", { name: /A/ })
+      .getAttribute("aria-checked")).toBe("false");
+
+    await waitFor(() =>
+      expect(Object.keys(d.state.get(linked) ?? {})
+        .some((key) => key.startsWith("k:"))).toBe(true)
+    );
+
+    expect(d.calls).toContain(`/blocks/${linked}?version=1`);
+    expect(d.state.get(parent)).toBeUndefined();
+  });
+
   it("a chip opens the linked board fetched whole from the door, keyed to ITS OWN address", async () => {
     const q4 = "c0ffee07";
     const q3 = "c0ffee08";

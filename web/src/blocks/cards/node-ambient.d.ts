@@ -4,3 +4,5 @@ declare module "node:fs" { export const existsSync: (...a: any[]) => boolean; ex
 declare module "node:path" { export const dirname: (p: string) => string; export const join: (...p: string[]) => string; }
 declare module "node:url" { export const fileURLToPath: (u: string) => string; }
 declare const process: { env: Record<string, string | undefined> };
+
+declare module "node:os" { export const tmpdir: () => string; }

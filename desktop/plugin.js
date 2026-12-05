@@ -13087,7 +13087,7 @@ var cards_default = `/* Cards: a compact wall of project cards. One border, one 
 .hb-cards { display: grid; gap: var(--hb-gap, 10px); align-items: start; }  /* a short card keeps its own height */
 /* A board that states columns: 2, and a board that says nothing at all, keep the auto-fit that shipped boards draw. */
 .hb-cards-2,
-.hb-cards-auto { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.hb-cards-auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .hb-cards-1 { grid-template-columns: minmax(0, 1fr); }
 /* Three up needs about 1100px of THE WALL, not of the window: the same board is drawn in a chat column, in the
    Mission Control pane (~380-700px) and in the webapp, so the wall measures its own frame and collapses to two
@@ -13123,7 +13123,7 @@ var cards_default = `/* Cards: a compact wall of project cards. One border, one 
   color: var(--hb-muted);
 }
 
-.hb-card {
+.hb-cards > .hb-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -13140,7 +13140,7 @@ var cards_default = `/* Cards: a compact wall of project cards. One border, one 
 
 .hb-card-head { display: flex; align-items: flex-start; gap: 10px; }
 .hb-card-titles { min-width: 0; flex: 1; }
-.hb-card-title { margin: 0; font-size: 15.5px; line-height: 20px; font-weight: 650; letter-spacing: -0.01em; }
+:where(.hb-cards > .hb-card) .hb-card-title { margin: 0; font-size: 15.5px; line-height: 20px; font-weight: 650; letter-spacing: -0.01em; }
 
 .hb-card-chip {
   flex: none;
@@ -13241,7 +13241,7 @@ var cards_default = `/* Cards: a compact wall of project cards. One border, one 
 .hb-card-secondary:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; border-radius: 4px; }
 
 /* Compact boards retighten the card's own rhythm (the padding already follows the density tokens). */
-.hb-blocks[data-density="compact"] .hb-card { gap: 6px; }
+.hb-blocks[data-density="compact"] .hb-cards > .hb-card { gap: 6px; }
 .hb-blocks[data-density="compact"] .hb-card-metrics { gap: 2px; }
 
 .hb-tone-good { color: var(--hb-good); }
@@ -13259,6 +13259,18 @@ var cards_default = `/* Cards: a compact wall of project cards. One border, one 
 .hb-card-facts > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .hb-card-facts dt { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--hb-muted); }
 .hb-card-facts dd { margin: 0; font-size: 12px; font-weight: 600; color: var(--hb-ink); }
+
+/* Keep headers and actions inside cards in narrow containers. */
+.hb-card-foot { flex-wrap: wrap; }
+.hb-card-acts { flex: 0 1 auto; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.hb-card-action, .hb-card-secondary {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hb-card-head { flex-wrap: wrap; }
+.hb-card-titles { flex: 1 1 120px; }
 `;
 
 // src/blocks/tasks/tasks.css

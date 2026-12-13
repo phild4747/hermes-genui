@@ -53,7 +53,7 @@
   background: rgba(0, 0, 0, 0.6);
   color: #fff;
   font: inherit;
-  font-size: 16px;
+  font-size: calc(16 * var(--hb-px, 1px));
   line-height: 1;
   text-decoration: none;
   opacity: 0;
@@ -95,11 +95,11 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 13px;
-  line-height: 17px;
+  font-size: calc(13 * var(--hb-px, 1px));
+  line-height: calc(17 * var(--hb-px, 1px));
   font-weight: 600;
 }
-.hb-photo-source { font-size: 11.5px; color: var(--hb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-photo-source { font-size: calc(11.5 * var(--hb-px, 1px)); color: var(--hb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-photo-overlay {
   position: fixed;
   inset: 0;
@@ -115,7 +115,7 @@
   animation: hb-appear 0.18s var(--hb-ease-out);
 }
 .hb-photo-overlay img { margin: 0; max-width: 100%; max-height: calc(100% - 48px); border-radius: 10px; object-fit: contain; }
-.hb-photo-overlay-text { max-width: 720px; text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.92); }
+.hb-photo-overlay-text { max-width: 720px; text-align: center; font-size: calc(14 * var(--hb-px, 1px)); color: rgba(255, 255, 255, 0.92); }
 .hb-photo-overlay-text span { color: rgba(255, 255, 255, 0.6); }
 /* A photo with details: the ⓘ rides its top-right corner on a frosted dot (it lies over the picture; the download
    control keeps the bottom-right). In a sideways strip the open details take the one place after it; in the grid

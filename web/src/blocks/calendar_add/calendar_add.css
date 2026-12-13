@@ -7,8 +7,8 @@
   padding: 11px 14px;
   border-radius: 14px;
   background: var(--hb-well);
-  font-size: 13.5px;
-  line-height: 19px;
+  font-size: calc(13.5 * var(--hb-px, 1px));
+  line-height: calc(19 * var(--hb-px, 1px));
 }
 .hb-cal-add-title { font-weight: 700; color: var(--hb-ink); }
 .hb-cal-add-when { color: var(--hb-accent-ink); font-weight: 600; }

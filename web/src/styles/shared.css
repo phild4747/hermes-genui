@@ -1,9 +1,11 @@
 /* Pieces several blocks share: cards, chips, pill buttons and the motion they use. */
 /* A block that threw while drawing: a quiet one-line note in its place (core/Blocks.tsx). */
-.hb-block-failed {
+/* :is(.hb-blocks, .hb-tag) p.x outranks the Desktop rule font-size: inherit on every p, li, blockquote and pre
+   in a reply (0,2,0), so a block keeps its own paragraph size there; .x alone still draws it anywhere else. */
+.hb-block-failed, :is(.hb-blocks, .hb-tag) p.hb-block-failed {
   margin: 0;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: calc(12 * var(--hb-px, 1px));
+  line-height: calc(18 * var(--hb-px, 1px));
   color: var(--hb-muted);
 }
 /* Cards */
@@ -14,8 +16,8 @@
   padding: 14px 16px;
 }
 .hb-card-title {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: calc(16 * var(--hb-px, 1px));
+  line-height: calc(22 * var(--hb-px, 1px));
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -27,9 +29,9 @@
   gap: 4px;
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: calc(12 * var(--hb-px, 1px));
   font-weight: 600;
-  line-height: 18px;
+  line-height: calc(18 * var(--hb-px, 1px));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -50,9 +52,9 @@
   background: var(--hb-accent-soft);
   color: var(--hb-accent-ink);
   font: inherit;
-  font-size: 13.5px;
+  font-size: calc(13.5 * var(--hb-px, 1px));
   font-weight: 600;
-  line-height: 18px;
+  line-height: calc(18 * var(--hb-px, 1px));
   text-align: left;
   text-decoration: none;
   cursor: pointer;

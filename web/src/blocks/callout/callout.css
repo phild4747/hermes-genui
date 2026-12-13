@@ -4,8 +4,8 @@
   gap: 10px;
   padding: 11px 14px;
   border-radius: 14px;
-  font-size: 13.5px;
-  line-height: 19px;
+  font-size: calc(13.5 * var(--hb-px, 1px));
+  line-height: calc(19 * var(--hb-px, 1px));
 }
 .hb-callout-icon { flex: none; margin-top: 1px; }
 .hb-callout-body { min-width: 0; color: var(--hb-ink-2); }

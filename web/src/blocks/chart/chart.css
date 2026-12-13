@@ -12,13 +12,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: calc(13 * var(--hb-px, 1px));
   font-weight: 600;
   color: var(--hb-muted);
 }
 .hb-chart-figure { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; min-width: 0; }
 .hb-chart-big {
-  font-size: 28px;
+  font-size: calc(28 * var(--hb-px, 1px));
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -29,7 +29,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: calc(12 * var(--hb-px, 1px));
   color: var(--hb-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -41,14 +41,14 @@
   outline-offset: 4px;
   border-radius: 4px;
 }
-.hb-chart-source { margin-top: 2px; text-align: right; font-size: 11px; color: var(--hb-muted); }
-.hb-chart-caveat { margin-top: 6px; font-size: 11px; line-height: 1.35; color: var(--hb-muted); overflow-wrap: anywhere; }
-.hb-chart-axis-note { margin-top: 4px; font-size: 11px; color: var(--hb-muted); }
+.hb-chart-source { margin-top: 2px; text-align: right; font-size: calc(11 * var(--hb-px, 1px)); color: var(--hb-muted); }
+.hb-chart-caveat { margin-top: 6px; font-size: calc(11 * var(--hb-px, 1px)); line-height: 1.35; color: var(--hb-muted); overflow-wrap: anywhere; }
+.hb-chart-axis-note { margin-top: 4px; font-size: calc(11 * var(--hb-px, 1px)); color: var(--hb-muted); }
 
 /* Marks and text inside the drawings */
-.hb-chart-axis, .hb-chart-tick { font-size: 11px; fill: var(--hb-muted); font-variant-numeric: tabular-nums; }
-.hb-chart-value { font-size: 11.5px; font-weight: 500; fill: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
-.hb-chart-end { font-size: 11.5px; font-weight: 600; fill: var(--hb-ink); font-variant-numeric: tabular-nums; }
+.hb-chart-axis, .hb-chart-tick { font-size: calc(11 * var(--hb-px, 1px)); fill: var(--hb-muted); font-variant-numeric: tabular-nums; }
+.hb-chart-value { font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 500; fill: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
+.hb-chart-end { font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 600; fill: var(--hb-ink); font-variant-numeric: tabular-nums; }
 /* Text drawn over lines (a change line's Start label): a rim of the page's colour behind the letters. */
 .hb-chart-halo { paint-order: stroke; stroke: var(--hb-surface); stroke-width: 3px; stroke-linejoin: round; }
 .hb-chart-rule { stroke: var(--hb-line); }
@@ -81,7 +81,7 @@
   background: var(--hb-surface);
   box-shadow: var(--hb-shadow);
   color: var(--hb-ink);
-  font-size: 12.5px;
+  font-size: calc(12.5 * var(--hb-px, 1px));
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -90,13 +90,13 @@
   transition: opacity 120ms var(--hb-ease-out);
 }
 .hb-tip-on { opacity: 1; }
-.hb-tip-title, .hb-tip-note { font-size: 11.5px; color: var(--hb-muted); }
+.hb-tip-title, .hb-tip-note { font-size: calc(11.5 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-tip-row { display: flex; align-items: center; gap: 8px; }
 .hb-tip-row i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
 .hb-tip-name { flex: 1; color: var(--hb-ink-2); }
 .hb-tip-value { margin-left: 12px; font-weight: 600; }
 /* A point with details says so, and the chart shows a hand over it: "Tap" on a touch screen, "Click" with a mouse. */
-.hb-tip-more { margin-top: 2px; padding-top: 5px; border-top: 1px solid var(--hb-line); font-size: 11.5px; font-weight: 600;
+.hb-tip-more { margin-top: 2px; padding-top: 5px; border-top: 1px solid var(--hb-line); font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 600;
   color: var(--hb-accent-ink); }
 .hb-tip-click { display: none; }
 @media (hover: hover) and (pointer: fine) {
@@ -115,8 +115,8 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   margin-top: 6px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: calc(12 * var(--hb-px, 1px));
+  line-height: calc(16 * var(--hb-px, 1px));
   color: var(--hb-muted);
 }
 .hb-legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -132,11 +132,11 @@
   .hb-pie-body .hb-pie-svg { margin: 0; }
 }
 .hb-pie-svg { display: block; flex: none; margin: 0 auto; user-select: none; }
-.hb-pie-total { font-size: 17px; font-weight: 650; fill: var(--hb-ink); font-variant-numeric: tabular-nums; }
+.hb-pie-total { font-size: calc(17 * var(--hb-px, 1px)); font-weight: 650; fill: var(--hb-ink); font-variant-numeric: tabular-nums; }
 .hb-slice { cursor: pointer; stroke: var(--hb-surface); stroke-width: 2; stroke-linejoin: round; transition: opacity 0.15s var(--hb-ease-out); }
-.hb-pie-legend { flex: 1; min-width: 0; max-width: 420px; border-collapse: collapse; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.hb-pie-legend { flex: 1; min-width: 0; max-width: 420px; border-collapse: collapse; font-size: calc(13 * var(--hb-px, 1px)); line-height: calc(18 * var(--hb-px, 1px)); font-variant-numeric: tabular-nums; }
 .hb-pie-legend tr { cursor: pointer; transition: opacity 0.15s var(--hb-ease-out); }
-.hb-pie-legend td { padding: 3px 12px 3px 0; vertical-align: top; }
+.hb-pie-legend td { font-size: calc(13 * var(--hb-px, 1px)); padding: 3px 12px 3px 0; vertical-align: top; }
 .hb-pie-legend td:last-child { padding-right: 0; }
 .hb-pie-swatch { width: 10px; }
 .hb-pie-swatch i { display: block; width: 10px; height: 10px; margin-top: 4px; border-radius: 3px; }
@@ -151,16 +151,17 @@
   grid-template-columns: fit-content(40%) minmax(0, 1fr) max-content;
   gap: 8px 12px;
   align-items: center;
-  font-size: 13px;
+  font-size: calc(13 * var(--hb-px, 1px));
 }
-.hb-hbar-label { min-width: 64px; line-height: 17px; color: var(--hb-ink-2); }
+.hb-hbar-label { min-width: 64px; line-height: calc(17 * var(--hb-px, 1px)); color: var(--hb-ink-2); }
 .hb-hbar-tracks, .hb-hbar-values { display: flex; flex-direction: column; gap: 4px; }
-.hb-hbar-track { position: relative; height: 14px; }
+/* A bar is as tall as the line of its value, so the two stay level when the type grows with the chat. */
+.hb-hbar-track { position: relative; height: calc(14 * var(--hb-px, 1px)); }
 .hb-hbar-zero { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--hb-line-strong); }
 .hb-hbar-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
-.hb-hbar-value { line-height: 14px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hb-hbar-many .hb-hbar-track { height: 12px; }
-.hb-hbar-many .hb-hbar-value { font-size: 12px; line-height: 12px; }
+.hb-hbar-value { line-height: calc(14 * var(--hb-px, 1px)); text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb-hbar-many .hb-hbar-track { height: calc(12 * var(--hb-px, 1px)); }
+.hb-hbar-many .hb-hbar-value { font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(12 * var(--hb-px, 1px)); }
 .hb-hbar-up { color: var(--hb-good); }
 .hb-hbar-down { color: var(--hb-warn); }
 
@@ -198,8 +199,8 @@
   box-shadow: var(--hb-shadow);
   color: var(--hb-ink);
 }
-.hb-chart-detail-where { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hb-muted); }
-.hb-chart-detail-title { margin-top: 2px; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.hb-chart-detail-where { font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hb-muted); }
+.hb-chart-detail-title { margin-top: 2px; font-size: calc(24 * var(--hb-px, 1px)); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 /* A point's details (point_info), drawn with the board's blocks under the values. */
 .hb-chart-detail-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hb-line); }
 .hb-chart-detail-ask { margin-top: 14px; }
@@ -210,14 +211,14 @@
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--hb-line);
-  font-size: 14px;
+  font-size: calc(14 * var(--hb-px, 1px));
   font-variant-numeric: tabular-nums;
 }
 .hb-detail-row i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
 .hb-detail-name { flex: 1; min-width: 0; color: var(--hb-ink-2); overflow-wrap: anywhere; }
 .hb-detail-value { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
-.hb-detail-note { margin-top: 10px; font-size: 12.5px; color: var(--hb-muted); }
-.hb-detail-source { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--hb-line); font-size: 11.5px; text-align: right; color: var(--hb-muted); }
+.hb-detail-note { margin-top: 10px; font-size: calc(12.5 * var(--hb-px, 1px)); color: var(--hb-muted); }
+.hb-detail-source { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--hb-line); font-size: calc(11.5 * var(--hb-px, 1px)); text-align: right; color: var(--hb-muted); }
 
 /* The dialog's close control, riding in its corner over the scrim — the same shape the photo strip and the
    host's own full-size layers use (the class is shared so one rule styles every corner close). */
@@ -243,14 +244,14 @@
    single svg drawn at the card's measured width, so nothing here scales text or shapes; type is 11px and up. */
 .hb-stat .hb-chart-plot { margin-top: 10px; }
 .hb-gauge-big { font-weight: 800; letter-spacing: -0.03em; fill: var(--hb-ink); font-variant-numeric: tabular-nums; }
-.hb-gauge-sub { font-size: 12px; fill: var(--hb-muted); }
-.hb-funnel-label, .hb-bullet-label { fill: var(--hb-ink-2); font-size: 12px; }
-.hb-funnel-value { font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.hb-gauge-sub { font-size: calc(12 * var(--hb-px, 1px)); fill: var(--hb-muted); }
+.hb-funnel-label, .hb-bullet-label { fill: var(--hb-ink-2); font-size: calc(12 * var(--hb-px, 1px)); }
+.hb-funnel-value { font-size: calc(12 * var(--hb-px, 1px)); font-weight: 650; font-variant-numeric: tabular-nums; }
 .hb-funnel-conv { font-variant-numeric: tabular-nums; }
-.hb-bullet-num { font-size: 12px; }
-.hb-radar-name { fill: var(--hb-ink-2); font-size: 12px; }
-.hb-bubble-name { fill: var(--hb-ink-2); font-size: 11.5px; }
-.hb-treemap-label { font-size: 12.5px; font-weight: 650; fill: var(--hb-ink); pointer-events: none; }
-.hb-treemap-value { font-size: 12px; fill: var(--hb-ink-2); font-variant-numeric: tabular-nums; pointer-events: none; }
+.hb-bullet-num { font-size: calc(12 * var(--hb-px, 1px)); }
+.hb-radar-name { fill: var(--hb-ink-2); font-size: calc(12 * var(--hb-px, 1px)); }
+.hb-bubble-name { fill: var(--hb-ink-2); font-size: calc(11.5 * var(--hb-px, 1px)); }
+.hb-treemap-label { font-size: calc(12.5 * var(--hb-px, 1px)); font-weight: 650; fill: var(--hb-ink); pointer-events: none; }
+.hb-treemap-value { font-size: calc(12 * var(--hb-px, 1px)); fill: var(--hb-ink-2); font-variant-numeric: tabular-nums; pointer-events: none; }
 .hb-treemap-tile { cursor: pointer; }
 .hb-pareto-bar, .hb-box-box { transition: opacity 0.15s var(--hb-ease-out); }

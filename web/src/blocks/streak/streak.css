@@ -2,15 +2,15 @@
 .hb-streak { padding: 0; overflow: hidden; }
 .hb-streak-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px 12px; }
 .hb-streak-label {
-  font-size: 12px;
+  font-size: calc(12 * var(--hb-px, 1px));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--hb-accent-ink);
 }
 .hb-streak-count {
-  font-size: 32px;
-  line-height: 38px;
+  font-size: calc(32 * var(--hb-px, 1px));
+  line-height: calc(38 * var(--hb-px, 1px));
   font-weight: 800;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -31,7 +31,7 @@
 }
 .hb-streak-week { display: grid; padding: 12px 8px; border-top: 1px solid var(--hb-line); }
 .hb-streak-day { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.hb-streak-day-label { font-size: 12.5px; color: var(--hb-muted); }
+.hb-streak-day-label { font-size: calc(12.5 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-streak-done {
   display: grid;
   place-items: center;
@@ -46,7 +46,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  font-size: 16px;
+  font-size: calc(16 * var(--hb-px, 1px));
   color: var(--hb-muted);
   font-variant-numeric: tabular-nums;
 }

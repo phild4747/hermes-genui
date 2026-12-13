@@ -6,19 +6,19 @@
   gap: 8px;
 }
 .hb-kpi { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; }
-.hb-kpi-label { font-size: 12px; font-weight: 500; color: var(--hb-muted); }
+.hb-kpi-label { font-size: calc(12 * var(--hb-px, 1px)); font-weight: 500; color: var(--hb-muted); }
 .hb-kpi-value {
-  font-size: 22px;
+  font-size: calc(22 * var(--hb-px, 1px));
   line-height: 1.2;
   font-weight: 650;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.hb-kpi-value-text { font-size: 15px; font-weight: 700; }
+.hb-kpi-value-text { font-size: calc(15 * var(--hb-px, 1px)); font-weight: 700; }
 /* A value nobody measured: the words in the quiet text colour, so the card doesn't read as a figure. */
-.hb-kpi-value-empty { font-size: 15px; font-weight: 600; color: var(--hb-muted); }
-.hb-kpi-change { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hb-kpi-value-empty { font-size: calc(15 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-muted); }
+.hb-kpi-change { font-size: calc(12 * var(--hb-px, 1px)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hb-kpi-up { color: var(--hb-good); }
 .hb-kpi-down { color: var(--hb-warn); }
 .hb-kpi-flat { color: var(--hb-muted); }

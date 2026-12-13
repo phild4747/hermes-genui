@@ -4,14 +4,14 @@
 .hb-task-hit { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0; padding: 6px 8px; border-radius: 10px; font: inherit; color: inherit; }
 button.hb-task-hit { cursor: pointer; }
 button.hb-task-hit:hover { background: var(--hb-well); }
-.hb-task-box { flex: none; width: 18px; text-align: center; font-size: 13px; font-weight: 700; line-height: 20px; }
+.hb-task-box { flex: none; width: 18px; text-align: center; font-size: calc(13 * var(--hb-px, 1px)); font-weight: 700; line-height: calc(20 * var(--hb-px, 1px)); }
 .hb-task-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hb-task-title { font-size: 13.5px; font-weight: 600; line-height: 19px; }
+.hb-task-title { font-size: calc(13.5 * var(--hb-px, 1px)); font-weight: 600; line-height: calc(19 * var(--hb-px, 1px)); }
 .hb-task-done { text-decoration: line-through; color: var(--hb-muted); }
-.hb-task-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--hb-muted); }
+.hb-task-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: calc(11 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-task-owner { color: var(--hb-ink-2); }
-.hb-task-prio { text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700; font-size: 10px; }
-.hb-task-note { font-size: 11.5px; color: var(--hb-ink-2); }
+.hb-task-prio { text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700; font-size: calc(10 * var(--hb-px, 1px)); }
+.hb-task-note { font-size: calc(11.5 * var(--hb-px, 1px)); color: var(--hb-ink-2); }
 /* A task with details: the ⓘ ends its row, level with the title; the open details take a line of their own under it,
    the notch under the ⓘ. A task without `run` opens them on a tap anywhere. */
 .hb-task-has { display: flex; flex-wrap: wrap; align-items: flex-start; }

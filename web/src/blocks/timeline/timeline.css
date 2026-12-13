@@ -6,7 +6,7 @@
 .hb-stop-time {
   padding-top: 2px;
   text-align: right;
-  font-size: 12.5px;
+  font-size: calc(12.5 * var(--hb-px, 1px));
   font-weight: 600;
   color: var(--hb-muted);
   font-variant-numeric: tabular-nums;
@@ -26,16 +26,16 @@
 .hb-stop-line { flex: 1; width: 1px; margin: 4px 0; background: var(--hb-line); }
 .hb-stop-body { min-width: 0; }
 .hb-stop-body-gap { padding-bottom: 14px; }
-.hb-stop-title { font-size: 14.5px; line-height: 21px; font-weight: 600; }
+.hb-stop-title { font-size: calc(14.5 * var(--hb-px, 1px)); line-height: calc(21 * var(--hb-px, 1px)); font-weight: 600; }
 .hb-stop-place {
   display: flex;
   align-items: center;
   gap: 4px;
   margin-top: 1px;
-  font-size: 12.5px;
+  font-size: calc(12.5 * var(--hb-px, 1px));
   color: var(--hb-muted);
 }
-.hb-stop-note { margin-top: 3px; font-size: 13px; line-height: 18px; color: var(--hb-ink-2); }
+.hb-stop-note { margin-top: 3px; font-size: calc(13 * var(--hb-px, 1px)); line-height: calc(18 * var(--hb-px, 1px)); color: var(--hb-ink-2); }
 /* A stop with details: the ⓘ sits after the title, a tap anywhere on the stop opens them, and the open details sit
    under the stop, in line with the rail. */
 .hb-stop-open { cursor: pointer; }

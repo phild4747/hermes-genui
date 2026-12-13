@@ -128,6 +128,26 @@ describe("one address, one live view", () => {
     expect(second.container.textContent).toContain("#c0ffee02");
   });
 
+  it("a streaming first tag draws at once and keeps the board when it finishes, though a later tag quotes the address", async () => {
+    const id = "c0ffee0c";
+    const d = door();
+    d.boards.set(id, [HEADING, CHECKLIST]);
+    const tree = (streaming: boolean) => (
+      <BlockActions.Provider value={{ send: async () => "nowhere", fill: () => {}, rest: restFor(d), sessionScope: "s1" }}>
+        <BlockTag id={id} streaming={streaming} load={loadFor(d)} />
+      </BlockActions.Provider>
+    );
+    const first = render(tree(true));
+    await waitFor(() => expect(first.container.querySelector(".hb-checklist")).toBeTruthy());
+    const original = first.container.querySelector(".hb-checklist");
+    const second = mountTag(id, d);
+    await waitFor(() => expect(second.container.querySelector(".hb-live-pointer")).toBeTruthy());
+    first.rerender(tree(false));
+    await waitFor(() => expect(first.container.querySelector(".hb-checklist")).toBe(original));
+    expect(first.container.querySelector(".hb-live-pointer")).toBeNull();
+    expect(document.querySelectorAll(".hb-blocks")).toHaveLength(1);
+  });
+
   it("two conversations on one page never pointer each other", async () => {
     const id = "c0ffee03";
     const d = door();

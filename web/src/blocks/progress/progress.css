@@ -15,7 +15,7 @@
   align-items: center;
   gap: 4px;
   margin-left: auto;
-  font-size: 14px;
+  font-size: calc(14 * var(--hb-px, 1px));
   font-weight: 600;
   color: var(--hb-ink-2);
   font-variant-numeric: tabular-nums;
@@ -24,7 +24,7 @@
 .hb-progress-amount svg { color: var(--hb-tone); }
 .hb-progress-pct {
   margin-left: 10px;
-  font-size: 13px;
+  font-size: calc(13 * var(--hb-px, 1px));
   font-weight: 650;
   color: var(--hb-tone);
   font-variant-numeric: tabular-nums;
@@ -69,8 +69,8 @@
   transform: translateX(-50%);
   max-width: 45%;
   overflow: hidden;
-  font-size: 11px;
-  line-height: 15px;
+  font-size: calc(11 * var(--hb-px, 1px));
+  line-height: calc(15 * var(--hb-px, 1px));
   font-weight: 500;
   color: var(--hb-muted);
   white-space: nowrap;
@@ -109,7 +109,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 20px;
+  font-size: calc(20 * var(--hb-px, 1px));
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--hb-ink);

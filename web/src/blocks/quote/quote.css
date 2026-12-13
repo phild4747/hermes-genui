@@ -3,8 +3,8 @@
   margin: 0;
   padding: 2px 0 2px 12px;
   border-left: 3px solid var(--hb-accent-soft);
-  font-size: 13.5px;
-  line-height: 19px;
+  font-size: calc(13.5 * var(--hb-px, 1px));
+  line-height: calc(19 * var(--hb-px, 1px));
 }
 .hb-quote-text { margin: 0; color: var(--hb-ink); font-style: italic; overflow-wrap: anywhere; }
 .hb-quote-by {
@@ -14,14 +14,14 @@
   gap: 4px 8px;
   margin-top: 4px;
   color: var(--hb-muted);
-  font-size: 12.5px;
+  font-size: calc(12.5 * var(--hb-px, 1px));
 }
 .hb-quote-by a { color: var(--hb-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 .hb-quote-stars {
   position: relative;
   display: inline-block;
   color: var(--hb-line-strong);
-  font-size: 13px;
+  font-size: calc(13 * var(--hb-px, 1px));
   letter-spacing: 1px;
   line-height: 1;
 }

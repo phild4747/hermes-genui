@@ -53,7 +53,7 @@
 }
 .hb-flip-card:focus-visible .hb-flip-face { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
 .hb-flip-label {
-  font-size: 11px;
+  font-size: calc(11 * var(--hb-px, 1px));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -62,9 +62,9 @@
 }
 .hb-flip-back .hb-flip-label { color: var(--hb-accent-ink); }
 .hb-flip-question, .hb-flip-answer { flex: 1; display: flex; align-items: center; min-height: 0; }
-.hb-flip-question { font-size: 14.5px; line-height: 1.35; font-weight: 600; }
-.hb-flip-answer { font-size: 13.5px; line-height: 1.45; }
-.hb-flip-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--hb-muted); }
+.hb-flip-question { font-size: calc(14.5 * var(--hb-px, 1px)); line-height: 1.35; font-weight: 600; }
+.hb-flip-answer { font-size: calc(13.5 * var(--hb-px, 1px)); line-height: 1.45; }
+.hb-flip-foot { display: flex; justify-content: space-between; font-size: calc(11.5 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-flip-back img { display: block; flex: none; width: calc(100% + 28px); height: 96px; margin: -12px -14px 4px; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) {
   .hb-flip-inner, .hb-flip-turned { transition: none; transform: none; }

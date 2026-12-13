@@ -32,7 +32,7 @@
 .hb-card-shelf { display: flex; flex-direction: column; gap: 8px; }
 .hb-card-shelf-label {
   margin: 0;
-  font-size: 11px;
+  font-size: calc(11 * var(--hb-px, 1px));
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -52,11 +52,11 @@
 
 /* A card that asks for the whole row (span 2 on a two-up wall): same anatomy, a slightly larger title. */
 .hb-card-wide { grid-column: 1 / -1; }
-.hb-card-wide .hb-card-title { font-size: 17px; line-height: 22px; }
+.hb-card-wide .hb-card-title { font-size: calc(17 * var(--hb-px, 1px)); line-height: calc(22 * var(--hb-px, 1px)); }
 
 .hb-card-head { display: flex; align-items: flex-start; gap: 10px; }
 .hb-card-titles { min-width: 0; flex: 1; }
-:where(.hb-cards > .hb-card) .hb-card-title { margin: 0; font-size: 15.5px; line-height: 20px; font-weight: 650; letter-spacing: -0.01em; }
+:where(.hb-cards > .hb-card) .hb-card-title { margin: 0; font-size: calc(15.5 * var(--hb-px, 1px)); line-height: calc(20 * var(--hb-px, 1px)); font-weight: 650; letter-spacing: -0.01em; }
 
 .hb-card-chip {
   flex: none;
@@ -64,9 +64,9 @@
   padding: 2px 10px;
   border: 1px solid currentColor;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: calc(12 * var(--hb-px, 1px));
   font-weight: 700;
-  line-height: 18px;
+  line-height: calc(18 * var(--hb-px, 1px));
   letter-spacing: 0.02em;
   text-transform: capitalize;
 }
@@ -74,16 +74,16 @@
 /* The status chip is the card's headline word (12px, bold, tone-coloured); the tags beside it are the small print. Up to three tiny tags: muted and unchanging, never the colour of `needs`. They truncate
    instead of wrapping, and the row does not exist at all when a card has none. */
 .hb-card-tags { display: flex; flex: none; gap: 4px; margin: 0; padding: 0; list-style: none; max-width: 45%; }
-.hb-card-tag {
+.hb-card-tag, :is(.hb-blocks, .hb-tag) li.hb-card-tag {
   min-width: 0;
   padding: 1px 6px;
   border: 1px solid var(--hb-line);
   border-radius: 999px;
   background: var(--hb-well);
   color: var(--hb-muted);
-  font-size: 10px;
+  font-size: calc(10 * var(--hb-px, 1px));
   font-weight: 500;
-  line-height: 14px;
+  line-height: calc(14 * var(--hb-px, 1px));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -92,23 +92,25 @@
 .hb-card-band { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .hb-card-ring-wrap { flex: 0 0 auto; min-width: 64px; max-width: 100%; display: flex; flex-direction: column; align-items: center; }
 .hb-card-ring { flex: none; }
-.hb-card-ring-caption { margin: 0; text-align: center; white-space: normal; overflow-wrap: break-word; word-break: keep-all; max-width: 100%; hyphens: none; font-size: 11px; line-height: 14px; font-weight: 600; color: var(--hb-ink-2); }
+.hb-card-ring-caption { margin: 0; text-align: center; white-space: normal; overflow-wrap: break-word; word-break: keep-all; max-width: 100%; hyphens: none; font-size: calc(11 * var(--hb-px, 1px)); line-height: calc(14 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-ink-2); }
 /* The stage word is ONE caption line under the ring (11px, whole). It may be as wide as the card's content; only a label
    with spaces may wrap, and only at the spaces. Never truncated, abbreviated, ellipsised or broken inside a word. */
 .hb-card-ring-wrap-sm { min-width: 52px; margin-right: 12px; /* the 12px the small ring gives up stay as margin */ }
 
 .hb-card-metrics { flex: 1 1 120px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
-.hb-card-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; line-height: 16px; }
+.hb-card-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(16 * var(--hb-px, 1px)); }
 .hb-card-metric dt { color: var(--hb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-card-metric dd { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hb-card-spark { flex: none; width: 64px; height: 20px; overflow: visible; }
 .hb-card-spark path { fill: none; stroke: var(--hb-accent); stroke-width: 1.5; opacity: 0.75; vector-effect: non-scaling-stroke; }
 
-.hb-card-needs { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 12px; line-height: 16px; }
+/* :is(.hb-blocks, .hb-tag) p.x outranks the Desktop rule font-size: inherit on every p, li, blockquote and pre
+   in a reply (0,2,0), so a block keeps its own paragraph size there; .x alone still draws it anywhere else. */
+.hb-card-needs, :is(.hb-blocks, .hb-tag) p.hb-card-needs { display: flex; align-items: center; gap: 7px; margin: 0; font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(16 * var(--hb-px, 1px)); }
 .hb-card-dot { flex: none; width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
 
 .hb-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
-.hb-card-fresh { font-size: 10.5px; color: var(--hb-muted); }
+.hb-card-fresh { font-size: calc(10.5 * var(--hb-px, 1px)); color: var(--hb-muted); }
 /* A stale card's figures are old: the freshness line dims and a plain word says so (never colour alone). */
 .hb-card-fresh-dim { opacity: 0.65; }
 .hb-card-stale {
@@ -117,9 +119,9 @@
   border: 1px solid var(--hb-line);
   border-radius: 999px;
   color: var(--hb-muted);
-  font-size: 10px;
+  font-size: calc(10 * var(--hb-px, 1px));
   font-weight: 600;
-  line-height: 15px;
+  line-height: calc(15 * var(--hb-px, 1px));
   letter-spacing: 0.02em;
 }
 .hb-card-acts { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
@@ -131,7 +133,7 @@
   background: transparent;
   color: var(--hb-accent-ink);
   font: inherit;
-  font-size: 11.5px;
+  font-size: calc(11.5 * var(--hb-px, 1px));
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -147,7 +149,7 @@
   background: none;
   color: var(--hb-muted);
   font: inherit;
-  font-size: 11px;
+  font-size: calc(11 * var(--hb-px, 1px));
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -173,8 +175,8 @@
 /* Card facts: owner · milestone · trend · budget · ARR (only the ones set). */
 .hb-card-facts { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--hb-line); }
 .hb-card-facts > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.hb-card-facts dt { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--hb-muted); }
-.hb-card-facts dd { margin: 0; font-size: 12px; font-weight: 600; color: var(--hb-ink); }
+.hb-card-facts dt { font-size: calc(9.5 * var(--hb-px, 1px)); text-transform: uppercase; letter-spacing: 0.05em; color: var(--hb-muted); }
+.hb-card-facts dd { margin: 0; font-size: calc(12 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-ink); }
 
 /* Keep headers and actions inside cards in narrow containers. */
 .hb-card-foot { flex-wrap: wrap; }

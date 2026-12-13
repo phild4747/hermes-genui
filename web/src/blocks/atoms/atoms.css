@@ -1,5 +1,5 @@
 /* Small pieces: heading, text, divider, badge, link, image, bar */
-.hb-heading { font-size: 16px; line-height: 22px; font-weight: 700; letter-spacing: -0.01em; margin-top: 4px; }
+.hb-heading { font-size: calc(16 * var(--hb-px, 1px)); line-height: calc(22 * var(--hb-px, 1px)); font-weight: 700; letter-spacing: -0.01em; margin-top: 4px; }
 .hb-text { color: var(--hb-ink-2); }
 .hb-text strong { color: var(--hb-ink); font-weight: 650; }
 .hb-divider { height: 1px; background: var(--hb-line); margin: 2px 0; }
@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: calc(14 * var(--hb-px, 1px));
   font-weight: 600;
   color: var(--hb-accent-ink);
   text-decoration: underline;
@@ -25,9 +25,9 @@
   border-radius: 16px;
   background: var(--hb-well);
 }
-.hb-image figcaption { padding: 0 4px; font-size: 12px; line-height: 16px; color: var(--hb-muted); }
+.hb-image figcaption { padding: 0 4px; font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(16 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-bar { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 14px; }
-.hb-bar-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 13px; }
+.hb-bar-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: calc(13 * var(--hb-px, 1px)); }
 .hb-bar-label { flex: 1 0 auto; font-weight: 600; color: var(--hb-ink-2); }
 .hb-bar-amount { color: var(--hb-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hb-bar-track { height: 8px; border-radius: 999px; background: var(--hb-accent-soft); overflow: hidden; }

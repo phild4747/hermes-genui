@@ -4,7 +4,7 @@
 /* The page takes the whole window: no chat-column cap on it or the board inside it. */
 .hb-blocks.hb-dash, .hb-dash > .hb-blocks { max-width: none; }
 .hb-dash-head { margin-bottom: 18px; }
-.hb-dash-date { font-size: 13px; font-weight: 600; color: var(--hb-muted); }
+.hb-dash-date { font-size: calc(13 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-muted); }
 .hb-dash-head h1 { margin: 6px 0 0; font-size: clamp(28px, 4vw, 36px); line-height: 1.12; font-weight: 700;
   letter-spacing: -0.025em; }
 .hb-dash-sub { color: var(--hb-muted); }
@@ -13,7 +13,7 @@
 /* A lone number (one stock's price) stays a card, not a banner. */
 .hb-dash .hb-kpis:has(> :only-child) { grid-template-columns: minmax(150px, 320px); }
 /* A designed page's snapshot line under the header: label · updated 09:12 · (why it failed) · ↻ Refresh. */
-.hb-refresh { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: -6px 0 16px; font-size: 13px;
+.hb-refresh { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: -6px 0 16px; font-size: calc(13 * var(--hb-px, 1px));
   color: var(--hb-muted); }
 .hb-refresh-label { font-weight: 700; color: var(--hb-ink-2); }
 .hb-refresh-error { color: var(--hb-warn, #b7791f); }

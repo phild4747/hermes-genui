@@ -42,10 +42,24 @@ const openExpanded = async (blocks: unknown[], envelope: Record<string, unknown>
 };
 
 describe("BlockTag", () => {
-  it("shows a placeholder while the reply is still streaming, without loading", () => {
-    const load = vi.fn();
+  it("draws a board while the reply is still streaming, once the host hands over a complete id", async () => {
+    const load = vi.fn(async () => ({ blocks: [{ type: "text", text: "MID-STREAM BOARD" }] }));
     render(<BlockTag id="7f3a09bc" streaming={true} load={load} />);
-    expect(screen.getByText("drawing…")).toBeTruthy();
+    await screen.findByText("MID-STREAM BOARD");
+    expect(load).toHaveBeenCalledWith("7f3a09bc");
+  });
+
+  it("draws nothing for a valid but unknown id while streaming (fails closed, no leftover note)", async () => {
+    const load = vi.fn(async () => ({ error: "not found" }));
+    const { container } = render(<BlockTag id="deadbeef" streaming={true} load={load} />);
+    await waitFor(() => expect(load).toHaveBeenCalledWith("deadbeef"));
+    await waitFor(() => expect(container.firstChild).toBeNull());
+  });
+
+  it("does not fetch or draw a partial or malformed id while streaming", () => {
+    const load = vi.fn();
+    const { container } = render(<BlockTag id="7f3a" streaming={true} load={load} />);
+    expect(container.querySelector(".hb-blocks")).toBeNull();
     expect(load).not.toHaveBeenCalled();
   });
 
@@ -155,7 +169,7 @@ describe("BlockTag expand / full-screen", () => {
   it("draws no expand control while streaming or when the board is not there", async () => {
     render(<BlockTag id="7f3a09bc" streaming={true} load={() => Promise.resolve({ blocks: [] })} />);
     expect(screen.queryByRole("button", { name: "Expand board" })).toBeNull();
-    const failed = render(<BlockTag id="7f3a09bc" streaming={false} load={() => Promise.reject(new Error("404"))} />);
+    const failed = render(<BlockTag id="8a4c10de" streaming={false} load={() => Promise.reject(new Error("404"))} />);
     await waitFor(() => expect(failed.container.innerHTML).toBe(""));
     expect(screen.queryByRole("button", { name: "Expand board" })).toBeNull();
   });

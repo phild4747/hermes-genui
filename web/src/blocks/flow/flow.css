@@ -30,7 +30,7 @@
   background: var(--hb-surface);
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13 * var(--hb-px, 1px));
   line-height: 1.3;
   font-weight: 600;
   text-align: left;
@@ -54,7 +54,7 @@ button.hb-flow-node:focus-visible { outline: 2px solid var(--hb-accent); outline
 }
 .hb-flow-label { min-width: 0; }
 .hb-flow-more { margin-left: auto; color: var(--hb-muted); font-weight: 400; }
-.hb-flow-right .hb-flow-more { position: absolute; top: 2px; right: 6px; font-size: 12px; }
+.hb-flow-right .hb-flow-more { position: absolute; top: 2px; right: 6px; font-size: calc(12 * var(--hb-px, 1px)); }
 .hb-flow-group {
   display: flex;
   flex: 1;
@@ -68,7 +68,7 @@ button.hb-flow-node:focus-visible { outline: 2px solid var(--hb-accent); outline
 }
 .hb-flow-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 .hb-flow-down .hb-flow-group-head { justify-content: flex-start; }
-.hb-flow-group-label { font-size: 11.5px; font-weight: 600; color: var(--hb-muted); text-align: center; }
+.hb-flow-group-label { font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-muted); text-align: center; }
 .hb-flow-down .hb-flow-group-label { text-align: left; }
 .hb-flow-down .hb-flow-node { flex-wrap: wrap; }
 .hb-flow-holds { display: flex; flex-wrap: wrap; gap: 3px; animation: hb-flow-fade 0.2s var(--hb-ease-out); }
@@ -81,7 +81,7 @@ button.hb-flow-node:focus-visible { outline: 2px solid var(--hb-accent); outline
   border-radius: 6px;
   background: var(--hb-well);
   color: var(--hb-ink-2);
-  font: 11.5px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: calc(11.5 * var(--hb-px, 1px))/calc(16 * var(--hb-px, 1px)) ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -111,8 +111,10 @@ button.hb-flow-node:focus-visible { outline: 2px solid var(--hb-accent); outline
   background: linear-gradient(var(--hb-accent-soft), var(--hb-accent-soft)), var(--hb-surface);
   border: 1px solid color-mix(in srgb, var(--hb-accent) 30%, transparent);
 }
-.hb-flow-panel-title { font-size: 13px; font-weight: 700; color: var(--hb-accent-ink); }
-.hb-flow-note { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; }
+.hb-flow-panel-title { font-size: calc(13 * var(--hb-px, 1px)); font-weight: 700; color: var(--hb-accent-ink); }
+/* :is(.hb-blocks, .hb-tag) p.x outranks the Desktop rule font-size: inherit on every p, li, blockquote and pre
+   in a reply (0,2,0), so a block keeps its own paragraph size there; .x alone still draws it anywhere else. */
+.hb-flow-note, :is(.hb-blocks, .hb-tag) p.hb-flow-note { margin: 2px 0 0; font-size: calc(13.5 * var(--hb-px, 1px)); line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   .hb-flow-node { transition: none; }
   .hb-flow-holds { animation: none; }

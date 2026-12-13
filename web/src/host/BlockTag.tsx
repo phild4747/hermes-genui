@@ -78,7 +78,8 @@ type State = { kind: "loading" } | { kind: "drawn"; blocks: Block[]; stored: unk
 
 /**
  * load fetches the stored JSON for an id (in the app: the plugin's REST route).
- *   streaming → "drawing…" (no fetch yet: the tag may still be arriving)
+ *   streaming → no longer waits: the host only hands over a tag once its closing brace has arrived (an unclosed
+ *     directive stays prose), so a complete id is fetched and drawn at once, while the reply is still streaming
  *   id "zzz" → renders nothing (never fetched: a stray half-written tag must not leave a note in the reply)
  *   fetch fails, or nothing in it can be drawn → renders nothing
  * The blocks drawn get the app's actions (send, fill, rest) with this tag's id added, so a checklist saves its
@@ -104,7 +105,7 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
 
   // The roster claim (core/boardRoster.ts): the token belongs to this instance; the claim is taken in a
   // LAYOUT effect so no flash of the wrong role ever paints, and it is released on unmount whatever path
-  // the tag arrived by (streaming tags never hold a claim they cannot give back). Role "unknown" is only
+  // the tag arrived by (a streaming tag claims and releases like any other). Role "unknown" is only
   // the pre-claim beat of the very first paint — it draws the same "drawing…" note the tag has always
   // shown before its first answer lands.
   const self = useRef<{ token: symbol } | null>(null);
@@ -126,7 +127,7 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
 
 
   useLayoutEffect(() => {
-    if (streaming || !validId) return;
+    if (!validId) return;
     const token = self.current!.token;
     const claim = boards.claim(address, token);
     setRole(claim ? "home" : "pointer");
@@ -151,10 +152,10 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
       // at the address finds everything, mounted updates or headless ones.
       if (boards.release(address, token)) forgetBlock(id);
     };
-  }, [address, id, streaming, validId]);
+  }, [address, id, validId]);
 
   useEffect(() => {
-    if (streaming || !validId || role !== "home") return;
+    if (!validId || role !== "home") return;
     let alive = true;
     // The live view answers load() (the tag's own door call); an archived version reached back into answers
     // the same door with its number — retrieval by address, never a redraw.
@@ -232,7 +233,7 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
       alive = false;
     };
     // actions.rest is left out of the deps on purpose: it is a per-render closure over the same door.
-  }, [address, id, streaming, validId, role, refresh, viewing]);
+  }, [address, id, validId, role, refresh, viewing]);
 
   const close = () => {
     setExpanded(false);
@@ -287,7 +288,7 @@ export function BlockTag({ id, streaming, load }: { id: string | undefined; stre
   });
 
   if (!validId && !streaming) return null;
-  if (streaming || role === "unknown") return <Note text="drawing…" pulse />;
+  if (role === "unknown") return <Note text="drawing…" pulse />;
   if (role === "pointer") return <LivePointer id={id as string} address={address} />;
   if (state.kind === "loading") return <Note text="drawing…" pulse />;
   if (state.kind === "failed") return null;

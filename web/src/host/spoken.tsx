@@ -42,7 +42,7 @@ export function SpokenActions({ value, children }: { value: Actions; children: R
   return (
     <BlockActions.Provider value={spoken}>
       {children}
-      {said && <p className="hb-send-note" role="status">{said}</p>}
+      {said && <div className="hb-send-note" role="status">{said}</div>}
     </BlockActions.Provider>
   );
 }

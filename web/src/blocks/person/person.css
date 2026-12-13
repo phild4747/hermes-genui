@@ -11,12 +11,12 @@
   overflow: hidden;
   background: var(--hb-accent-soft);
   color: var(--hb-accent-ink);
-  font-size: 14px;
+  font-size: calc(14 * var(--hb-px, 1px));
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 .hb-person-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hb-person-words { min-width: 0; font-size: 13.5px; line-height: 19px; }
+.hb-person-words { min-width: 0; font-size: calc(13.5 * var(--hb-px, 1px)); line-height: calc(19 * var(--hb-px, 1px)); }
 .hb-person-name { font-weight: 700; color: var(--hb-ink); overflow-wrap: anywhere; }
 .hb-person-name a { color: var(--hb-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 .hb-person-role { color: var(--hb-ink-2); }

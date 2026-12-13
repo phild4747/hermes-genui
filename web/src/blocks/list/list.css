@@ -1,7 +1,7 @@
 /* List */
 /* The list measures itself, so a narrow one (a phone, a side column) can drop what the words cannot spare. */
 .hb-list { padding: 4px 0; overflow: hidden; container-type: inline-size; }
-.hb-list-heading { padding: 8px 16px 2px; font-size: 13px; font-weight: 700; color: var(--hb-muted); }
+.hb-list-heading { padding: 8px 16px 2px; font-size: calc(13 * var(--hb-px, 1px)); font-weight: 700; color: var(--hb-muted); }
 .hb-list-row {
   display: flex;
   align-items: center;
@@ -31,7 +31,7 @@
   border-radius: 999px;
   background: var(--hb-accent-soft);
   color: var(--hb-accent-ink);
-  font-size: 13px;
+  font-size: calc(13 * var(--hb-px, 1px));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -54,22 +54,22 @@
   height: 36px;
   border-radius: 999px;
   color: #fff;
-  font-size: 15px;
+  font-size: calc(15 * var(--hb-px, 1px));
   font-weight: 700;
 }
 .hb-list-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.hb-list-title { font-size: 14.5px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.hb-list-title { font-size: calc(14.5 * var(--hb-px, 1px)); line-height: calc(20 * var(--hb-px, 1px)); font-weight: 600; overflow-wrap: anywhere; }
 .hb-list-subtitle {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-top: 1px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--hb-px, 1px));
+  line-height: calc(18 * var(--hb-px, 1px));
   color: var(--hb-muted);
 }
-.hb-list-value { flex: none; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hb-list-value { flex: none; font-size: calc(14 * var(--hb-px, 1px)); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* The bar and the value share one right-hand block, so every track starts at the same x. In a list with bars the value
    column has a fixed width; a list without bars keeps the value at its natural width, as before. */
 .hb-list-tail { flex: none; display: flex; align-items: center; gap: 8px; }

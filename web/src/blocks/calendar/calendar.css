@@ -9,19 +9,19 @@
 
 .hb-cal-date { display: flex; flex-direction: column; align-items: center; min-width: 76px; padding-right: 16px;
   border-right: 1px solid var(--hb-line); }
-.hb-cal-weekday { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--hb-ink-2); }
-.hb-cal-day { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.hb-cal-month { font-size: 11.5px; color: var(--hb-muted); white-space: nowrap; }
+.hb-cal-weekday { font-size: calc(12 * var(--hb-px, 1px)); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--hb-ink-2); }
+.hb-cal-day { font-size: calc(44 * var(--hb-px, 1px)); line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.hb-cal-month { font-size: calc(11.5 * var(--hb-px, 1px)); color: var(--hb-muted); white-space: nowrap; }
 
 .hb-cal-mid { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .hb-cal-next-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
-.hb-cal-title { font-size: 13px; font-weight: 700; color: var(--hb-ink-2); }
+.hb-cal-title { font-size: calc(13 * var(--hb-px, 1px)); font-weight: 700; color: var(--hb-ink-2); }
 .hb-cal-next { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
-.hb-cal-next-when { font-size: 12px; font-weight: 700; color: var(--hb-accent); }
-.hb-cal-next-time { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hb-cal-next-title { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-cal-next-when { font-size: calc(12 * var(--hb-px, 1px)); font-weight: 700; color: var(--hb-accent); }
+.hb-cal-next-time { font-size: calc(15 * var(--hb-px, 1px)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hb-cal-next-title { font-size: calc(14 * var(--hb-px, 1px)); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-cal-ask { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
-  border-radius: 99px; background: var(--hb-ink); color: var(--hb-surface, #fff); font-size: 12.5px; font-weight: 600;
+  border-radius: 99px; background: var(--hb-ink); color: var(--hb-surface, #fff); font-size: calc(12.5 * var(--hb-px, 1px)); font-weight: 600;
   margin-left: auto; }
 .hb-cal-ask:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
 .hb-cal-events { list-style: none; margin: 0; padding: 0 28px 2px 0; display: flex; gap: 5px; overflow-x: auto; overflow-y: hidden;
@@ -29,17 +29,17 @@
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 .hb-cal-events li { flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 8px;
   border-radius: 99px; background: color-mix(in srgb, var(--hb-surface, #fff) 70%, transparent);
-  border: 1px solid var(--hb-line); font-size: 11px; line-height: 1.5; white-space: nowrap; }
+  border: 1px solid var(--hb-line); font-size: calc(11 * var(--hb-px, 1px)); line-height: 1.5; white-space: nowrap; }
 .hb-cal-event-time { font-weight: 700; color: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
 .hb-cal-event-title { font-weight: 500; }
-.hb-cal-empty { font-size: 13px; color: var(--hb-muted); }
+.hb-cal-empty { font-size: calc(13 * var(--hb-px, 1px)); color: var(--hb-muted); }
 
 .hb-cal-week { list-style: none; margin: 0; padding: 3px; display: grid; grid-template-columns: repeat(7, 30px); gap: 2px;
   border-radius: 16px; background: color-mix(in srgb, var(--hb-surface, #fff) 70%, transparent); border: 1px solid var(--hb-line); }
 @media (max-width: 760px) { .hb-cal-week { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 .hb-cal-week li { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 0; border-radius: 10px;
-  font-size: 10px; color: var(--hb-muted); }
-.hb-cal-week li b { font-size: 13px; font-weight: 600; color: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
+  font-size: calc(10 * var(--hb-px, 1px)); color: var(--hb-muted); }
+.hb-cal-week li b { font-size: calc(13 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-ink-2); font-variant-numeric: tabular-nums; }
 .hb-cal-week li i { width: 4px; height: 4px; border-radius: 50%; }
 .hb-cal-week li.has-events i { background: var(--hb-accent); }
 .hb-cal-week li.is-selected { background: var(--hb-ink); color: var(--hb-surface, #fff); }

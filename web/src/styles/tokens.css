@@ -3,6 +3,15 @@
    and dark mode. A theme only gives Hermes a few seed colours; Hermes mixes them into its --ui-* variables, and its own
    buttons, lines and cards use those. Blocks read the same variables, so they match any theme without knowing its
    name. Each one keeps a fallback, for older hosts and pages drawn outside Hermes. */
+/* Type follows the chat. Hermes Desktop keeps a reply's text size in --conversation-text-font-size (14px at 100%,
+   times the reader's text-size setting), and --hb-px is one pixel of it. Every size in the blocks is written
+   calc(N * var(--hb-px, 1px)), so a board at 150% is the board at 100% made 1.5x, its tables and paragraphs too.
+   Where the variable is missing (hermes dashboard, a page, anything drawn outside a board) N px is exactly what
+   always shipped. The unit never drops below 1px: smaller chat text (compact density, a text size under 100%)
+   leaves a board at the size it always drew, bigger text still grows it. The host draws three pieces beside a board
+   rather than inside it, the drawing note, the living row and the send note, so they carry the unit too. Measured
+   in real Chrome by tests/test_text_scale_chrome.py. */
+.hb-blocks, .hb-tag, .hb-state, .hb-live, .hb-send-note { --hb-px: max(1px, calc(var(--conversation-text-font-size, 14px) / 14)); }
 .hb-blocks {
   --hb-ink: var(--foreground, #1f2328);
   --hb-ink-2: var(--ui-text-secondary, color-mix(in srgb, var(--hb-ink) 80%, transparent));
@@ -47,7 +56,7 @@
   max-width: 1100px;
   color: var(--hb-ink);
   font-family: var(--dt-font-sans, inherit);
-  font-size: 14px;
+  font-size: calc(14 * var(--hb-px, 1px));
   line-height: 1.45;
 }
 /* Dark mode (Hermes puts .dark on the page): the warning orange lightened to read on a dark background, a deeper
@@ -128,7 +137,7 @@
   min-width: 0;
   min-height: 28px;
   padding: 4px 12px;
-  font-size: 12px;
+  font-size: calc(12 * var(--hb-px, 1px));
 }
 .hb-followups .hb-followup-label { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 /* The word the strip says is only ever the host's own answer to the LAST tap (core/FollowUps.tsx), and it
@@ -139,7 +148,7 @@
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: calc(12 * var(--hb-px, 1px));
   color: var(--hb-muted);
 }
 
@@ -156,7 +165,7 @@
   align-items: baseline;
   gap: 6px;
   margin-top: 2px;
-  font-size: 11.5px;
+  font-size: calc(11.5 * var(--hb-px, 1px));
   color: var(--hb-muted);
 }
 .hb-provenance-dot { opacity: 0.7; }
@@ -164,7 +173,7 @@
   padding: 0 7px;
   border: 1px solid var(--hb-line-strong);
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: calc(10.5 * var(--hb-px, 1px));
   color: var(--hb-ink-2);
 }
 .hb-provenance-badge[data-live="live"] {

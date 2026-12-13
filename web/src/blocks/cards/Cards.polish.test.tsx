@@ -19,7 +19,9 @@ const rule = (selector: string): string => {
   if (!hit) throw new Error(`no rule for ${selector}`);
   return hit[2];
 };
-const px = (body: string, prop: string) => Number(new RegExp(`${prop}:\\s*([\\d.]+)px`).exec(body)?.[1]);
+// Sizes are written in the board's scaled pixel (`calc(11 * var(--hb-px, 1px))`, tokens.css): N is the px at 100%.
+const px = (body: string, prop: string) =>
+  Number(new RegExp(`${prop}:\\s*(?:([\\d.]+)px|calc\\(([\\d.]+) \\* var\\(--hb-px, 1px\\)\\))`).exec(body)?.slice(1).find(Boolean));
 
 describe("cards: the id stays out of sight", () => {
   it("does not draw the id under the title", () => {

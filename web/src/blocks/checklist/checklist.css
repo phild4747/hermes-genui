@@ -4,7 +4,7 @@
 .hb-checklist-head .hb-card-title { flex: 1; min-width: 0; }
 .hb-checklist-count {
   margin-left: auto;
-  font-size: 12.5px;
+  font-size: calc(12.5 * var(--hb-px, 1px));
   font-weight: 600;
   color: var(--hb-muted);
   font-variant-numeric: tabular-nums;
@@ -25,7 +25,7 @@
 .hb-check-seg.hb-check-on { border-color: var(--hb-good); background: var(--hb-good); }
 .hb-check-seg.hb-check-pointer { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
 .hb-check-seg:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
-.hb-checklist-group-label { padding: 10px 0 2px; font-size: 12px; font-weight: 700; color: var(--hb-muted); }
+.hb-checklist-group-label { padding: 10px 0 2px; font-size: calc(12 * var(--hb-px, 1px)); font-weight: 700; color: var(--hb-muted); }
 .hb-check {
   display: flex;
   align-items: flex-start;
@@ -57,7 +57,7 @@
   border: 2px solid var(--hb-line-strong);
   border-radius: 999px;
   color: var(--hb-muted);
-  font-size: 11px;
+  font-size: calc(11 * var(--hb-px, 1px));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   transition: background 0.15s, border-color 0.15s;
@@ -72,14 +72,14 @@
 .hb-check-skipped .hb-check-mark { border-style: dashed; border-color: var(--hb-muted); }
 .hb-check-pointer .hb-check-mark { border-color: var(--hb-accent); }
 .hb-check-on .hb-check-mark { border-color: var(--hb-good); background: var(--hb-good); color: var(--hb-surface); }
-.hb-check-text { flex: 1; min-width: 0; font-size: 14.5px; line-height: 21px; transition: color 0.15s; }
+.hb-check-text { flex: 1; min-width: 0; font-size: calc(14.5 * var(--hb-px, 1px)); line-height: calc(21 * var(--hb-px, 1px)); transition: color 0.15s; }
 .hb-check-line { display: flex; align-items: baseline; gap: 8px; }
 .hb-check-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.hb-check-state { flex: none; font-size: 11.5px; font-weight: 600; color: var(--hb-muted); white-space: nowrap; }
+.hb-check-state { flex: none; font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-muted); white-space: nowrap; }
 .hb-check-blocked .hb-check-state { color: var(--hb-warn); }
-.hb-check-owner { flex: none; font-size: 11.5px; color: var(--hb-muted); white-space: nowrap; }
-.hb-check-note { display: block; margin-top: 2px; font-size: 12px; line-height: 18px; color: var(--hb-muted); overflow-wrap: anywhere; }
-.hb-check-source { display: block; margin-top: 1px; font-size: 11px; color: var(--hb-muted); }
+.hb-check-owner { flex: none; font-size: calc(11.5 * var(--hb-px, 1px)); color: var(--hb-muted); white-space: nowrap; }
+.hb-check-note { display: block; margin-top: 2px; font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(18 * var(--hb-px, 1px)); color: var(--hb-muted); overflow-wrap: anywhere; }
+.hb-check-source { display: block; margin-top: 1px; font-size: calc(11 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-check-on .hb-check-text { color: var(--hb-muted); }
 .hb-check-on .hb-check-label { text-decoration: line-through; text-decoration-thickness: 1px; }
 @media (prefers-reduced-motion: reduce) {

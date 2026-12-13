@@ -3,17 +3,23 @@
    when wider than the chat, down past 520px with the header kept in view. */
 .hb-table-card { width: fit-content; max-width: 100%; padding: 4px 0 0; overflow: hidden; }
 .hb-table-caption { padding: 10px 16px 2px; }
+/* A structured table puts its caption in a real caption element, which would take its size from the table and so
+   from the Desktop rule that sets every table in a reply to the smaller tool size. It carries the grid size itself. */
+.hb-table-structured .hb-table-caption { font-size: calc(13 * var(--hb-px, 1px)); }
 .hb-table-scroll { max-height: 520px; overflow: auto; }
 .hb-table {
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: calc(13.5 * var(--hb-px, 1px));
+  line-height: calc(20 * var(--hb-px, 1px));
   font-variant-numeric: tabular-nums;
 }
 /* With 3 or more columns, a narrow chat scrolls the table rather than squeezing every column. */
 .hb-table-wide { min-width: 420px; }
+/* The size sits on the cells, not only on the table: Desktop gives every <table> in a reply its own smaller
+   tool size (redesign.css, .aui-md table), which cells would otherwise inherit. */
 .hb-table th, .hb-table td {
+  font-size: calc(13.5 * var(--hb-px, 1px));
   height: 36px;
   padding: 8px 12px;
   border: 0;
@@ -44,7 +50,7 @@
   background: none;
   color: var(--hb-muted);
   font: inherit;
-  font-size: 11.5px;
+  font-size: calc(11.5 * var(--hb-px, 1px));
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -65,7 +71,7 @@
 /* The best row: an accent edge on its first cell and a chip; the best column: an accent line under its header. */
 .hb-table tr.hb-best td.hb-first { box-shadow: inset 3px 0 0 var(--hb-accent); }
 .hb-table th.hb-best-col { box-shadow: inset 0 -2px 0 var(--hb-accent); }
-.hb-table .hb-chip { margin-left: 8px; vertical-align: 1px; padding: 0 7px; font-size: 11px; line-height: 16px; letter-spacing: 0; text-transform: none; }
+.hb-table .hb-chip { margin-left: 8px; vertical-align: 1px; padding: 0 7px; font-size: calc(11 * var(--hb-px, 1px)); line-height: calc(16 * var(--hb-px, 1px)); letter-spacing: 0; text-transform: none; }
 .hb-table th .hb-chip { margin-left: 4px; }
 /* Changes: green for a rise, orange for a fall, with a small bar growing from the middle. */
 .hb-table td.hb-up { color: var(--hb-good); }
@@ -79,13 +85,16 @@
 /* Structured tables: typed columns, local filter, pages, aggregates and source chips. */
 /* Wider than the chat (a phone), the table scrolls sideways inside its card instead of being cut off. */
 .hb-table-structured .hb-table-x { overflow-x: auto; overflow-y: hidden; }
-.hb-table-structured .hb-table-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hb-table-structured .hb-table-grid { width: 100%; border-collapse: collapse; font-size: calc(13 * var(--hb-px, 1px)); }
+/* The cell size is set on the cells of the grid itself, not on every cell below the card: a plain table opened in
+   the details of a row is still a plain table and keeps its 13.5. */
+.hb-table-grid > :is(thead, tbody, tfoot) > tr > td { font-size: calc(13 * var(--hb-px, 1px)); }
 .hb-table-structured th, .hb-table-structured td { padding: 7px 10px; border-bottom: 1px solid var(--hb-line); text-align: left; vertical-align: top; }
-.hb-table-structured th { color: var(--hb-ink-2); font-size: 11.5px; font-weight: 700; }
+.hb-table-structured th { color: var(--hb-ink-2); font-size: calc(11.5 * var(--hb-px, 1px)); font-weight: 700; }
 .hb-table-structured .hb-align-right { text-align: right; font-variant-numeric: tabular-nums; }
 .hb-table-structured .hb-align-center { text-align: center; }
 .hb-table-structured tfoot td { color: var(--hb-ink-2); font-weight: 600; border-top: 1px solid var(--hb-line-strong); }
-.hb-table-aggregate-label { color: var(--hb-muted); font-size: 11px; font-weight: 400; }
+.hb-table-aggregate-label { color: var(--hb-muted); font-size: calc(11 * var(--hb-px, 1px)); font-weight: 400; }
 .hb-table-sources { display: flex; flex-wrap: wrap; gap: 3px 8px; }
 .hb-table-sources a { color: var(--hb-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 .hb-table-source-hint { margin-left: 4px; color: var(--hb-muted); }
@@ -93,9 +102,9 @@
 .hb-table-bar-fill { display: block; flex: 1 1 auto; height: 6px; border-radius: 999px; background: var(--hb-accent); }
 .hb-table-bar-value { flex: none; font-variant-numeric: tabular-nums; }
 .hb-table-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; }
-.hb-table-tools input { min-width: 140px; max-width: 240px; padding: 5px 9px; border: 1px solid var(--hb-line-strong); border-radius: 8px; background: var(--hb-well); color: var(--hb-ink); font: inherit; font-size: 12px; }
+.hb-table-tools input { min-width: 140px; max-width: 240px; padding: 5px 9px; border: 1px solid var(--hb-line-strong); border-radius: 8px; background: var(--hb-well); color: var(--hb-ink); font: inherit; font-size: calc(12 * var(--hb-px, 1px)); }
 .hb-table-tools input:focus-visible, .hb-table-pages button:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
-.hb-table-pages { display: flex; align-items: center; gap: 8px; color: var(--hb-muted); font-size: 11.5px; }
+.hb-table-pages { display: flex; align-items: center; gap: 8px; color: var(--hb-muted); font-size: calc(11.5 * var(--hb-px, 1px)); }
 .hb-table-pages button { min-width: 26px; min-height: 26px; border: 1px solid var(--hb-line-strong); border-radius: 8px; background: var(--hb-well); color: var(--hb-ink); cursor: pointer; }
 .hb-table-pages button:disabled { opacity: 0.4; cursor: default; }
 /* The interactive card hugs its table. Both rows below it fill the card without contributing a width of their
@@ -112,7 +121,7 @@
 /* The word after a tap WRAPS: a card hugging a narrow table grows taller rather than ever cutting the recovery
    instructions off, and it costs no width because it is pinned to the card it was given. The region is always
    there (and always announced); empty, it takes no space at all. */
-.hb-table-status { width: 0; min-width: 100%; color: var(--hb-ink-2); font-size: 12px; line-height: 17px;
+.hb-table-status { width: 0; min-width: 100%; color: var(--hb-ink-2); font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(17 * var(--hb-px, 1px));
   white-space: normal; overflow-wrap: anywhere; }
 .hb-table-status:not(:empty) { padding: 4px 16px 10px; }
 /* A row with details: a tap on it opens them (not on its tick box or a link), in a row of their own under it. The

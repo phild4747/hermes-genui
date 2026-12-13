@@ -50,7 +50,7 @@
   background: none;
   color: var(--hb-muted);
   font: inherit;
-  font-size: 13.5px;
+  font-size: calc(13.5 * var(--hb-px, 1px));
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -60,7 +60,7 @@
 .hb-tab-on, .hb-tab-on:hover { color: var(--hb-accent-ink); border-bottom-color: var(--hb-accent); background: none; }
 .hb-tab:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: -2px; }
 .hb-tab-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 99px;
-  background: var(--hb-well); color: var(--hb-ink-2); font-size: 11px; line-height: 18px; text-align: center;
+  background: var(--hb-well); color: var(--hb-ink-2); font-size: calc(11 * var(--hb-px, 1px)); line-height: calc(18 * var(--hb-px, 1px)); text-align: center;
   font-variant-numeric: tabular-nums; vertical-align: 1px; }
 .hb-tab-on .hb-tab-badge { background: var(--hb-accent); color: var(--hb-on-accent); }
 .hb-tab-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

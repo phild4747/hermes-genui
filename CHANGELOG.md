@@ -30,6 +30,17 @@ All notable changes to this plugin. Versions follow [Semantic Versioning](https:
 - **New blocks for details:** `calendar_add` (an Add to calendar button with a real .ics file), `person` and `quote`.
 - The plain-text version lists each item's details on an indented line under it.
 
+### Type inside a reply
+
+- **Boards grow with the chat's text size in Hermes Desktop.** Turn the text size up and a board grows with the reply
+  around it, as one piece: headings, tables, captions, line spacing and a horizontal bar chart's bars, plus the drawing
+  note, the living row and the send note around the board. At 100% and below, compact density included, a board keeps
+  the sizes it always drew; outside Desktop nothing changes.
+- **Tables and paragraphs keep their own sizes inside a reply.** Desktop's prose rules used to set a table's cells to
+  its smaller tool size (a table bigger than its heading at 150%) and flatten a block's own paragraph and tag sizes.
+- **The send note and tables in row details keep their sizes too.** The note a tap leaves under a board took the
+  reply's paragraph size and spacing, and a plain table opened in a table row's details drew a little smaller.
+
 ### On a phone
 
 - A ranked list with bars keeps its names readable: in a narrow list the bars step aside.

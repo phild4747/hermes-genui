@@ -44,10 +44,10 @@
 .hb-widget-tone-bad { color: var(--hb-bad); }
 .hb-widget-tone-info { color: var(--hb-accent-ink); }
 .hb-widget-figure { min-width: 0; padding: 2px 0; }
-.hb-widget-figure-label { font-size: 12px; line-height: 16px; color: var(--hb-muted); }
+.hb-widget-figure-label { font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(16 * var(--hb-px, 1px)); color: var(--hb-muted); }
 .hb-widget-figure-value {
-  font-size: 24px;
-  line-height: 30px;
+  font-size: calc(24 * var(--hb-px, 1px));
+  line-height: calc(30 * var(--hb-px, 1px));
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -57,11 +57,11 @@
 /* Controls: the shared input and range pieces, with the label and the value now on one line above. */
 .hb-widget-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 6px 0; }
 .hb-widget-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.hb-widget-label { font-size: 13.5px; line-height: 18px; font-weight: 600; color: var(--hb-ink-2); }
-.hb-widget-value { font-size: 13px; line-height: 18px; color: var(--hb-muted); font-variant-numeric: tabular-nums; }
+.hb-widget-label { font-size: calc(13.5 * var(--hb-px, 1px)); line-height: calc(18 * var(--hb-px, 1px)); font-weight: 600; color: var(--hb-ink-2); }
+.hb-widget-value { font-size: calc(13 * var(--hb-px, 1px)); line-height: calc(18 * var(--hb-px, 1px)); color: var(--hb-muted); font-variant-numeric: tabular-nums; }
 .hb-widget-check { flex-direction: row; align-items: center; gap: 8px; }
 .hb-widget-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--hb-accent); }
 .hb-widget-button { display: flex; align-items: center; }
 /* A figure the expression could not produce, or a binding that could not be evaluated: one quiet line. */
-.hb-widget-note { display: block; margin: 0; font-size: 12px; line-height: 16px; color: var(--hb-warn); }
+.hb-widget-note { display: block; margin: 0; font-size: calc(12 * var(--hb-px, 1px)); line-height: calc(16 * var(--hb-px, 1px)); color: var(--hb-warn); }
 .hb-widget-repeat { display: flex; flex-direction: column; gap: 6px; min-width: 0; }

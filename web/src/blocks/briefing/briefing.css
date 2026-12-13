@@ -14,12 +14,14 @@
 .hb-brief-night { background: linear-gradient(160deg, #141b38 0%, #2a3566 60%, #45508a 100%); }
 .hb-brief-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 16px; }
 .hb-brief-hello { display: flex; flex-direction: column; min-width: 0; }
-.hb-brief-date { font-size: 12px; opacity: .85; }
-.hb-brief h2 { margin: 2px 0 0; font-size: 19px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.hb-brief-date { font-size: calc(12 * var(--hb-px, 1px)); opacity: .85; }
+.hb-brief h2 { margin: 2px 0 0; font-size: calc(19 * var(--hb-px, 1px)); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
 .hb-brief-wx { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.hb-brief-temp { font-size: 26px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hb-brief-sky { margin-top: 2px; font-size: 12px; opacity: .9; }
-.hb-brief-line { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 600; }
+.hb-brief-temp { font-size: calc(26 * var(--hb-px, 1px)); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hb-brief-sky { margin-top: 2px; font-size: calc(12 * var(--hb-px, 1px)); opacity: .9; }
+/* :is(.hb-blocks, .hb-tag) p.x outranks the Desktop rule font-size: inherit on every p, li, blockquote and pre
+   in a reply (0,2,0), so a block keeps its own paragraph size there; .x alone still draws it anywhere else. */
+.hb-brief-line, :is(.hb-blocks, .hb-tag) p.hb-brief-line { margin: 0; font-size: calc(15 * var(--hb-px, 1px)); line-height: 1.4; font-weight: 600; }
 .hb-brief-bad, .hb-brief-good { padding: 1px 6px; border-radius: 6px; }
 .hb-brief-bad { background: rgba(255, 110, 110, .3); }
 .hb-brief-good { background: rgba(110, 230, 160, .26); }
